@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Misi Ekonomi: Petualangan Menaklukkan Pasar</title>
+<style>
+:root{--bg:#dff2ff;--bg2:#fff1cf;--cd:#fff;--tx:#1d2740;--mu:#5b6682;--ac:#ff7a1a;--ok:#16a34a;--no:#dc2626;--wa:#d97706;--ln:#d6deee;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a2e;--bg2:#1d1b2e;--cd:#1b2742;--tx:#eef2ff;--mu:#a3aecb;--ln:#34456b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a2e;--bg2:#1d1b2e;--cd:#1b2742;--tx:#eef2ff;--mu:#a3aecb;--ln:#34456b;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:linear-gradient(var(--bg),var(--bg2))}
+.w{max-width:920px;margin:auto;padding:10px}
+.hud{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--cd);border-radius:14px;padding:8px 12px;margin-bottom:10px;box-shadow:0 2px 8px #0002}
+.hud b{font-size:1.05rem}.hud span{flex:1}
+.cd{background:var(--cd);border-radius:18px;padding:16px;box-shadow:0 4px 14px #0002;margin-bottom:10px}
+h1,h2{margin:.2em 0}h1{font-size:1.7rem}h2{font-size:1.15rem}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-size:1rem;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+.btn.g{background:var(--ln);color:var(--tx)}.btn:disabled{opacity:.5}.btn:hover{filter:brightness(1.08)}
+.sm{font-size:.85rem;color:var(--mu)}
+.bar{height:8px;background:var(--ln);border-radius:9px;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:9px;transition:width .4s}
+.opt{display:block;width:100%;text-align:left;background:var(--cd);color:var(--tx);border:2px solid var(--ln);border-radius:12px;padding:12px;margin:8px 0;font-size:1rem;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ac)}.opt.on{border-color:var(--ac);background:#ff7a1a22}
+.fb{border-radius:12px;padding:12px;margin:10px 0;border-left:6px solid}
+.fb.o{border-color:var(--ok);background:#16a34a22}.fb.p{border-color:var(--wa);background:#d9770622}.fb.x{border-color:var(--no);background:#dc262622}
+.hn{background:#3b82f622;border-radius:10px;padding:10px;margin-top:8px}
+.map{position:relative;height:320px;border-radius:18px;background:linear-gradient(#9be3a0,#6fcf7e);overflow:hidden;box-shadow:inset 0 0 0 4px #fff8}
+.nd{position:absolute;transform:translate(-50%,-50%);text-align:center;background:#fff;color:#1d2740;border-radius:16px;padding:6px 8px;font-size:.72rem;font-weight:700;border:3px solid #ff7a1a;cursor:pointer;width:82px}
+.nd .e{font-size:1.6rem;display:block}.nd.lk{filter:grayscale(1);border-color:#999}.nd.dn{border-color:#16a34a}
+.av{position:absolute;font-size:2.2rem;transform:translate(-50%,-120%);transition:left .7s,top .7s;pointer-events:none;z-index:3}
+.sh{animation:sh .3s}@keyframes sh{25%{transform:translate(-60%,-50%)}75%{transform:translate(-40%,-50%)}}
+input[type=range]{width:100%}input[type=number],.ci{padding:10px;font-size:1rem;border-radius:10px;border:2px solid var(--ln);background:var(--cd);color:var(--tx);width:110px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}
+.nums{display:flex;gap:10px;flex-wrap:wrap;font-weight:700;margin:6px 0}.nums div{background:var(--bg);padding:6px 10px;border-radius:10px}
+.bd{display:inline-block;background:var(--bg);border-radius:12px;padding:8px 12px;margin:4px;font-weight:700}
+@media(max-width:520px){h1{font-size:1.35rem}.nd{width:66px;font-size:.62rem;padding:4px}.map{height:300px}}
+</style></head><body><div class="w"><div class="hud" id="hud"></div><div id="app"></div></div>
+<script>
+const $=s=>document.getElementById(s);
+const M=(q,o,e,h)=>({t:"mc",q,o,e,h});
+const LV=[
+{n:"Detektif Permintaan",ic:"🕵️",pl:"Pasar Cabai",st:[
+M("Harga cabai naik dari Rp40.000 menjadi Rp60.000 per kg, lalu Bu Sari membeli cabai lebih sedikit. Apa yang terjadi?",[["Gerak sepanjang kurva permintaan: jumlah yang diminta turun karena harga naik",100],["Kurva permintaan bergeser ke kiri",25],["Permintaan cabai naik",0]],"Perubahan harga barang itu sendiri hanya menggerakkan titik sepanjang kurva (perubahan jumlah yang diminta). Hukum permintaan: harga naik, jumlah diminta turun (ceteris paribus).","Yang berubah adalah harga barang itu sendiri."),
+M("Pendapatan warga naik sehingga mereka membeli lebih banyak telur pada harga yang sama (telur barang normal). Dampaknya?",[["Kurva permintaan bergeser ke kanan (permintaan naik)",100],["Jumlah yang diminta naik karena harga turun (gerak sepanjang kurva)",25],["Kurva penawaran bergeser ke kiri",0]],"Faktor nonharga (pendapatan) menggeser seluruh kurva permintaan. Pendapatan naik pada barang normal: permintaan naik, kurva bergeser ke kanan.","Harga telur tidak berubah di soal ini."),
+M("Manakah yang BUKAN faktor yang memengaruhi permintaan?",[["Biaya produksi",100],["Selera atau tren makanan",0],["Jumlah penduduk",0],["Harga barang substitusi",0]],"Biaya produksi adalah faktor penawaran. Faktor permintaan: harga barang itu, pendapatan, selera, harga barang substitusi dan komplementer, jumlah penduduk, ekspektasi.","Pikirkan sisi penjual, bukan pembeli.")]},
+{n:"Pengendali Penawaran",ic:"🏭",pl:"Pabrik Minyak Goreng",st:[
+M("Harga minyak goreng naik dan produsen menambah jumlah yang dijual. Ini disebut?",[["Gerak sepanjang kurva penawaran: jumlah yang ditawarkan naik",100],["Kurva penawaran bergeser ke kanan",25],["Permintaan turun",0]],"Hukum penawaran: harga naik, jumlah yang ditawarkan naik (ceteris paribus). Perubahan harga barang itu sendiri adalah gerak sepanjang kurva.","Bandingkan dengan Level 1: harga barang sendiri berubah."),
+M("Harga bahan baku (kelapa sawit) naik sehingga biaya produksi naik. Dampaknya pada penawaran?",[["Penawaran turun, kurva bergeser ke kiri",100],["Penawaran naik, kurva bergeser ke kanan",25],["Jumlah yang diminta naik",0]],"Biaya produksi naik membuat produsen menawarkan lebih sedikit pada setiap harga: penawaran turun, kurva bergeser ke kiri.","Laba produsen menyempit saat biaya naik."),
+M("Teknologi produksi makin canggih dan jumlah penjual bertambah. Dampaknya pada penawaran?",[["Penawaran naik, kurva bergeser ke kanan",100],["Hanya gerak sepanjang kurva penawaran",25],["Penawaran turun",0]],"Teknologi maju menekan biaya, dan penjual bertambah menambah pasokan pasar: penawaran naik (geser kanan).","Lebih banyak pasokan pada setiap harga.")]},
+{n:"Pertarungan Hukum Ekonomi",ic:"⚖️",pl:"Arena Harga",st:[
+{t:"sl",q:"Fungsi pasar beras: Qd = 100 − 2P dan Qs = 20 + 2P (P dalam ribu rupiah). Geser slider ke harga yang menyebabkan KELEBIHAN PENAWARAN (surplus), lalu cek.",f:p=>p>20?100:p==20?25:0,e:"Surplus terjadi jika harga di atas keseimbangan: Qs lebih besar dari Qd, sehingga harga cenderung turun.",h:"Harga tinggi: penjual senang, pembeli menjauh."},
+{t:"sl",q:"Sekarang atur harga yang menyebabkan KELANGKAAN (shortage), lalu cek.",f:p=>p<20?100:p==20?25:0,e:"Shortage terjadi jika harga di bawah keseimbangan: Qd lebih besar dari Qs, sehingga harga cenderung naik.",h:"Harga rendah: pembeli banyak, penjual sedikit."},
+{t:"sl",q:"Temukan harga keseimbangan, yaitu saat Qd = Qs, lalu cek.",f:p=>p==20?100:Math.abs(p-20)<=2?25:0,e:"Pada P = 20 : Qd = 100 − 40 = 60 dan Qs = 20 + 40 = 60. Pasar seimbang.",h:"Cari titik saat dua angka Qd dan Qs sama."}]},
+{n:"Laboratorium Kurva Pasar",ic:"📈",pl:"Lab Grafik",st:[
+{t:"cv",q:"Pendapatan masyarakat naik (barang normal). Tekan pergeseran kurva yang tepat (kurva merah = permintaan D, biru = penawaran S), lalu cek. Geser slider harga untuk melihat gerak sepanjang kurva.",a:"D+",e:"Pendapatan adalah faktor nonharga permintaan: kurva D bergeser ke kanan.",h:"Pendapatan memengaruhi pembeli."},
+{t:"cv",q:"Musim panen raya meningkatkan pasokan beras. Pilih pergeseran yang tepat, lalu cek.",a:"S+",e:"Pasokan naik pada setiap harga: kurva S bergeser ke kanan.",h:"Panen memengaruhi penjual."},
+{t:"cv",q:"Biaya produksi naik. Pilih pergeseran yang tepat, lalu cek.",a:"S-",e:"Biaya produksi naik: penawaran turun, kurva S bergeser ke kiri.",h:"Biaya produksi adalah faktor penawaran."}]},
+{n:"Ahli Hitung Keseimbangan",ic:"🧮",pl:"Kantor Statistik",st:[
+{t:"num",q:"Qd = 100 − 2P dan Qs = 20 + 2P. Hitung harga keseimbangan P* (ribu rupiah).",a:20,pa:[60],e:"Qd = Qs → 100 − 2P = 20 + 2P → 80 = 4P → P* = 20.",h:"Samakan Qd dan Qs, pindahkan suku P ke satu sisi."},
+{t:"num",q:"Dengan fungsi yang sama, hitung jumlah keseimbangan Q*.",a:60,pa:[20],e:"Q* = 100 − 2(20) = 60, dicek dengan Qs = 20 + 2(20) = 60. Titik potong kurva: (Q, P) = (60, 20).",h:"Masukkan P* ke salah satu fungsi."},
+M("Tabel permintaan telur: pada P = 10 jumlah diminta 80, pada P = 20 jumlah diminta 60. Fungsi permintaan yang benar?",[["Qd = 100 − 2P",100],["Qd = 60 + 2P",25],["Qd = 100 + 2P",0]],"Kemiringan = (60 − 80)/(20 − 10) = −2. Qd = a − 2P, dan 80 = a − 20 sehingga a = 100. Hubungan negatif sesuai hukum permintaan.","Hukum permintaan: kemiringan harus negatif."),
+{t:"num",q:"Qd = 90 − 3P dan Qs = 10 + 2P. Hitung P*.",a:16,pa:[42],e:"90 − 3P = 10 + 2P → 80 = 5P → P* = 16.",h:"Jumlahkan koefisien P: 3 + 2 = 5."},
+{t:"num",q:"Dengan fungsi yang sama, hitung Q*.",a:42,pa:[16],e:"Q* = 90 − 3(16) = 42. Cek Qs = 10 + 32 = 42.",h:"Gunakan P* = 16."}]},
+{n:"CEO Pasar Kota Ekonomi",ic:"👑",pl:"Balai Kota",st:[
+{t:"ev",q:"Pasar awal: Qd = 100 − 2P dan Qs = 20 + 2P (P* = 20, Q* = 60). Peristiwa: pendapatan masyarakat meningkat. Perkirakan perubahan keseimbangan.",dD:20,dS:0,e:"Permintaan naik (D ke kanan): harga dan jumlah keseimbangan naik.",h:"Pendapatan menggeser permintaan."},
+{t:"ev",q:"Peristiwa: harga bahan baku meningkat (biaya produksi naik).",dD:0,dS:-20,e:"Penawaran turun (S ke kiri): harga naik, jumlah turun.",h:"Biaya produksi memengaruhi penawaran."},
+{t:"ev",q:"Peristiwa: musim panen meningkatkan pasokan.",dD:0,dS:20,e:"Penawaran naik (S ke kanan): harga turun, jumlah naik.",h:"Pasokan melimpah menekan harga."},
+{t:"ev",q:"Peristiwa: jumlah konsumen bertambah.",dD:16,dS:0,e:"Permintaan naik: harga dan jumlah naik.",h:"Lebih banyak pembeli."},
+{t:"ev",q:"Peristiwa: teknologi produksi maju.",dD:0,dS:16,e:"Penawaran naik: harga turun, jumlah naik.",h:"Biaya produksi turun."}]}
+];
+const BD=["🕵️ Detektif","🏭 Produsen","⚖️ Hakim Harga","📈 Analis Kurva","🧮 Ahli Hitung","👑 CEO Pasar"];
+const MAX=LV.reduce((a,l)=>a+l.st.length*100+300,0);
+let S={score:0,done:{},lp:{},pos:0},R=null,W={},snd=true,view="menu";
+function load(){try{S=Object.assign(S,JSON.parse(localStorage.getItem("misieko")||"{}"))}catch(e){}}
+function save(){try{localStorage.setItem("misieko",JSON.stringify(S))}catch(e){}}
+function bp(f,d){if(!snd)return;try{const a=bp.a||(bp.a=new(window.AudioContext||window.webkitAudioContext)()),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+const nd=()=>Object.keys(S.done).length;
+function hud(){$("hud").innerHTML=`<b>🏆 ${S.score}</b><span class="sm">Level selesai: ${nd()}/6</span><button class="btn g" onclick="snd=!snd;hud()">${snd?"🔊":"🔇"}</button><button class="btn g" onclick="mp()">🗺️ Peta</button><button class="btn g" onclick="menu()">🏠 Menu</button>`}
+function menu(){view="menu";hud();const has=S.score>0||nd()>0;$("app").innerHTML=`<div class="cd"><h1>🏙️ MISI EKONOMI</h1><h2>Petualangan Menaklukkan Pasar</h2><p>Kamu adalah pengusaha muda sekaligus analis pasar di <b>KOTA EKONOMI</b>. Jelajahi pasar beras, cabai, telur, pakaian, dan buah-buahan, lalu selesaikan 6 level tentang permintaan dan penawaran. Setiap keputusanmu memengaruhi skor.</p><p class="sm">Durasi sekitar 30–40 menit. Progres tersimpan otomatis.</p>${has?`<button class="btn" onclick="mp()">▶ Lanjutkan</button>`:""}<button class="btn ${has?"g":""}" onclick="${has?"if(confirm('Mulai ulang dan hapus progres?'))":""}reset()">${has?"🔄 Ulangi dari awal":"▶ Mulai"}</button><button class="btn g" onclick="how()">❓ Cara bermain</button></div>`}
+function how(){$("app").innerHTML=`<div class="cd"><h2>Cara bermain</h2><p>1. Di peta, klik lokasi (atau tombol panah kiri/kanan lalu Enter) agar karakter berjalan ke sana.<br>2. Jawab tantangan di tiap level. Tombol 💡 memberi petunjuk tanpa mengurangi skor.<br>3. Jawaban benar +100, sebagian benar +25, misi selesai +200, level tanpa salah bonus +100.<br>4. Selesaikan level berurutan sampai CEO Pasar.</p><button class="btn" onclick="menu()">Kembali</button></div>`}
+function reset(){S={score:0,done:{},lp:{},pos:0};save();mp()}
+const POS=[[12,72],[28,28],[46,72],[62,28],[78,72],[90,28]];
+const lk=i=>i>0&&!S.done[i-1];
+function mp(){view="map";hud();$("app").innerHTML=`<div class="cd"><h2>🗺️ Peta Kota Ekonomi</h2><div class="map" id="map">${LV.map((l,i)=>`<div class="nd ${lk(i)?"lk":""} ${S.done[i]?"dn":""}" id="n${i}" style="left:${POS[i][0]}%;top:${POS[i][1]}%" onclick="go(${i},1)"><span class="e">${lk(i)?"🔒":l.ic}</span>${i+1}. ${l.pl}</div>`).join("")}<div class="av" id="av" style="left:${POS[S.pos][0]}%;top:${POS[S.pos][1]}%">🧑‍💼</div></div><p class="sm">Klik lokasi atau pakai panah ◀ ▶ lalu Enter. Level terkunci terbuka setelah level sebelumnya selesai.</p>${nd()==6?`<button class="btn" onclick="fin2()">🏅 Lihat hasil akhir</button>`:""}</div>`}
+function go(i,run){if(lk(i)){const e=$("n"+i);e.classList.add("sh");bp(180,.2);setTimeout(()=>e.classList.remove("sh"),300);return}S.pos=i;const a=$("av");a.style.left=POS[i][0]+"%";a.style.top=POS[i][1]+"%";bp(520,.1);if(run)setTimeout(()=>{if(view=="map")lv(i)},750)}
+document.addEventListener("keydown",e=>{if(view!="map")return;if(e.key=="ArrowRight")go(Math.min(5,S.pos+1),0);if(e.key=="ArrowLeft")go(Math.max(0,S.pos-1),0);if(e.key=="Enter"&&!lk(S.pos))lv(S.pos)});
+function lv(l){S.score-=S.lp[l]||0;S.lp[l]=0;R={l,i:0,err:0};save();step()}
+function chart(dD,dS,p){const X=q=>30+q*2,Y=v=>210-v*3.8;let s=`<svg viewBox="0 0 330 235" style="width:100%;max-width:480px;display:block;margin:auto"><path d="M30 10V210H315" stroke="currentColor" opacity=".4" fill="none"/><g font-size="10" fill="currentColor"><text x="14" y="16">P</text><text x="316" y="224">Q</text>`;
+for(const q of[0,40,80,120])s+=`<text x="${X(q)-6}" y="224">${q}</text>`;for(const v of[0,20,40])s+=`<text x="8" y="${Y(v)+3}">${v}</text>`;s+="</g>";
+if(dD||dS)s+=`<path d="M${X(100)} ${Y(0)}L${X(0)} ${Y(50)}M${X(20)} ${Y(0)}L${X(120)} ${Y(50)}" stroke="currentColor" opacity=".3" stroke-dasharray="4" fill="none"/>`;
+s+=`<path d="M${X(100+dD)} ${Y(0)}L${X(dD)} ${Y(50)}" stroke="#e5484d" stroke-width="3" fill="none"/><path d="M${X(20+dS)} ${Y(0)}L${X(120+dS)} ${Y(50)}" stroke="#3b82f6" stroke-width="3" fill="none"/><text x="${X(dD)+5}" y="${Y(50)+12}" fill="#e5484d" font-weight="700">D</text><text x="${X(120+dS)-14}" y="${Y(50)+12}" fill="#3b82f6" font-weight="700">S</text>`;
+const pe=(80+dD-dS)/4,qe=100+dD-2*pe;s+=`<circle cx="${X(qe)}" cy="${Y(pe)}" r="5" fill="#16a34a"/><text x="${X(qe)+8}" y="${Y(pe)+14}" font-size="10" fill="currentColor">E (Q=${qe}, P=${pe})</text>`;
+if(p!=null){const qd=Math.max(0,100+dD-2*p),qs=20+dS+2*p;s+=`<path d="M30 ${Y(p)}H315" stroke="#ff7a1a" stroke-dasharray="3" /><circle cx="${X(qd)}" cy="${Y(p)}" r="4" fill="#e5484d"/><circle cx="${X(qs)}" cy="${Y(p)}" r="4" fill="#3b82f6"/>`}
+return s+"</svg>"}
+function shuf(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function step(){view="lv";hud();const L=LV[R.l],s=L.st[R.i];W={p:20,dD:0,dS:0,sel:null,done:false};let w="";
+if(s.t=="mc"){R.o=shuf(s.o);w=R.o.map((o,k)=>`<button class="opt" onclick="pick(${k})">${o[0]}</button>`).join("")}
+if(s.t=="sl")w=`<input type="range" id="r" min="0" max="50" value="20" oninput="W.p=+this.value;upd()"><div class="nums" id="nm"></div><div id="ch"></div><button class="btn" onclick="chk()">Cek jawaban</button>`;
+if(s.t=="cv")w=`<div class="row">${[["D+","Permintaan naik ➡"],["D-","Permintaan turun ⬅"],["S+","Penawaran naik ➡"],["S-","Penawaran turun ⬅"]].map(b=>`<button class="opt" id="b${b[0]}" onclick="sel('${b[0]}')">${b[1]}</button>`).join("")}</div><input type="range" id="r" min="0" max="50" value="20" oninput="W.p=+this.value;upd()"><div class="nums" id="nm"></div><div id="ch"></div><button class="btn" onclick="chk()">Cek jawaban</button>`;
+if(s.t=="num")w=`<input type="number" id="nv" step="any" placeholder="Jawaban"> <button class="btn" onclick="chk()">Cek jawaban</button>${R.l==3?`<div class="hn"><b>Kalkulator pasar</b> Qd = a − bP, Qs = c + dP<div class="row"><input class="ci" type="number" id="ca" value="100"><input class="ci" type="number" id="cb" value="2"><input class="ci" type="number" id="cc" value="20"><input class="ci" type="number" id="cd" value="2"></div><button class="btn g" onclick="calc()">Hitung</button><div id="cr" class="sm"></div><div class="sm">a, b, c, d berurutan</div></div>`:""}`;
+if(s.t=="ev"){R.o=shuf([[1,1],[1,-1],[-1,1],[-1,-1]]);const T=v=>v>0?"naik":"turun";w=R.o.map((o,k)=>`<button class="opt" onclick="pick(${k})">Harga ${T(o[0])}, jumlah ${T(o[1])}</button>`).join("")}
+$("app").innerHTML=`<div class="cd"><div class="sm">${L.ic} Level ${R.l+1} · ${L.n} · ${L.pl} · Langkah ${R.i+1}/${L.st.length}</div><div class="bar"><i style="width:${R.i/L.st.length*100}%"></i></div><h2>${s.q}</h2><div id="w">${w}</div><div id="fb"></div><button class="btn g" onclick="$('hn').hidden=!$('hn').hidden">💡 Petunjuk</button><button class="btn g" onclick="mp()">↩ Peta</button><div id="hn" class="hn" hidden>${s.h}</div></div>`;if(s.t=="sl"||s.t=="cv")upd()}
+function upd(){const p=W.p,qd=Math.max(0,100+W.dD-2*p),qs=20+W.dS+2*p;$("nm").innerHTML=`<div>P = Rp${p}.000</div><div style="color:#e5484d">Qd = ${qd}</div><div style="color:#3b82f6">Qs = ${qs}</div><div>${qs>qd?"Surplus "+(qs-qd):qd>qs?"Kelangkaan "+(qd-qs):"Seimbang ✔"}</div>`;$("ch").innerHTML=chart(W.dD,W.dS,p)}
+function sel(k){if(W.done)return;W.sel=k;W.dD=k=="D+"?20:k=="D-"?-20:0;W.dS=k=="S+"?20:k=="S-"?-20:0;["D+","D-","S+","S-"].forEach(x=>$("b"+x).classList.toggle("on",x==k));upd();bp(440,.08)}
+function calc(){const[a,b,c,d]=["ca","cb","cc","cd"].map(x=>+$(x).value);if(b+d==0){$("cr").textContent="b + d tidak boleh 0";return}const P=(a-c)/(b+d),Q=a-b*P;$("cr").innerHTML=`${a} − ${b}P = ${c} + ${d}P → ${a-c} = ${b+d}P → P* = ${+P.toFixed(2)}; Q* = ${a} − ${b}(${+P.toFixed(2)}) = ${+Q.toFixed(2)}`}
+function pick(k){if(W.done)return;const s=LV[R.l].st[R.i],o=R.o[k];if(s.t=="mc")return end(o[1],s.e);const pe=(80+s.dD-s.dS)/4,qe=100+s.dD-2*pe,dp=Math.sign(pe-20),dq=Math.sign(qe-60),pts=o[0]==dp&&o[1]==dq?100:o[0]==dp?25:0;end(pts,`Keseimbangan baru: P* = ${pe}, Q* = ${qe} (semula 20 dan 60). ${s.e}`,chart(s.dD,s.dS,null))}
+function chk(){if(W.done)return;const s=LV[R.l].st[R.i];let p=0;if(s.t=="sl")p=s.f(W.p);if(s.t=="cv"){if(!W.sel){alert("Pilih pergeseran dulu");return}p=W.sel==s.a?100:W.sel[0]==s.a[0]?25:0}if(s.t=="num"){const v=$("nv").value;if(v==="")return;p=Math.abs(+v-s.a)<.01?100:s.pa.includes(+v)?25:0}end(p,s.e)}
+function end(p,e,x){W.done=true;document.querySelectorAll("#w button,#w input").forEach(b=>b.disabled=true);S.score+=p;S.lp[R.l]=(S.lp[R.l]||0)+p;if(p<100)R.err++;save();hud();bp(p==100?880:p?500:200,.25);
+$("fb").innerHTML=`<div class="fb ${p==100?"o":p?"p":"x"}"><b>${p==100?"✅ Tepat! +100":p?"🟡 Sebagian benar +25":"❌ Kurang tepat +0"}</b><br>${e}${x||""}</div><button class="btn" onclick="nxt()">Lanjut ▶</button>`}
+function nxt(){R.i++;R.i<LV[R.l].st.length?step():done()}
+function done(){const b=R.err==0?100:0;S.score+=200+b;S.lp[R.l]+=200+b;S.done[R.l]={c:R.err==0};S.pos=Math.min(5,R.l+1);save();hud();bp(660,.4);const l=R.l;$("app").innerHTML=`<div class="cd"><h1>🎉 Misi selesai!</h1><p>${LV[l].ic} ${LV[l].n} tuntas. Misi +200${b?", bonus tanpa kesalahan +100":", tanpa bonus (ada jawaban kurang tepat)"}.</p><p><span class="bd">${BD[l]}</span></p><button class="btn" onclick="${nd()==6?"fin2()":"mp()"}">${nd()==6?"🏅 Lihat hasil akhir":"🗺️ Kembali ke peta"}</button><button class="btn g" onclick="lv(${l})">🔁 Ulangi level</button></div>`}
+function fin2(){view="end";hud();const pc=Math.min(100,Math.round(S.score/MAX*100)),r=pc>=90?"MASTER EKONOMI":pc>=80?"AHLI PASAR":pc>=70?"ANALIS EKONOMI":pc>=60?"CALON PENGUSAHA":"PERLU LATIHAN LAGI";$("app").innerHTML=`<div class="cd"><h1>🏅 ${r}</h1><p>Skor: <b>${S.score}</b> dari ${MAX} · Persentase: <b>${pc}%</b><br>Level selesai: ${nd()}/6 · Misi selesai: ${Math.round(nd()/6*100)}%</p><div>${BD.map((b,i)=>S.done[i]?`<span class="bd">${b}${S.done[i].c?" ⭐":""}</span>`:"").join("")}</div><p class="sm">⭐ = level tanpa kesalahan. 90–100 Master Ekonomi, 80–89 Ahli Pasar, 70–79 Analis Ekonomi, 60–69 Calon Pengusaha, di bawah 60 Perlu Latihan Lagi.</p><button class="btn" onclick="mp()">🗺️ Peta (ulangi level)</button><button class="btn g" onclick="if(confirm('Mulai ulang dari awal?'))reset()">🔄 Main ulang</button></div>`}
+load();menu();
+</script></body></html>
